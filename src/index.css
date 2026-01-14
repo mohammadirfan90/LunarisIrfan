@@ -1,0 +1,64 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+/* DaisyUI Theme Configuration */
+@layer base {
+  :root {
+    /* Custom properties for our design system */
+    --color-income: #10B981;
+    --color-expense: #EF4444;
+    --color-savings: #6366F1;
+  }
+}
+
+/* Custom utility for chart colors */
+.text-income {
+  color: var(--color-income);
+}
+
+.text-expense {
+  color: var(--color-expense);
+}
+
+.bg-income {
+  background-color: var(--color-income);
+}
+
+.bg-expense {
+  background-color: var(--color-expense);
+}
+
+/* Smooth transitions for theme changes */
+* {
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--bc) / 0.2);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--bc) / 0.3);
+}
